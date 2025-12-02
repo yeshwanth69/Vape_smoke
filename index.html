@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Vape Oasis - Your Premier Smoke Shop</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Custom Styles -->
+    <style>
+        /* Animation for the background image */
+        @keyframes pan-background {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 20% 20%; }
+        }
+
+        #banner {
+            /* BANNER IMAGE: v2.webp (Storefront) */
+            background-image: url('v2.webp'); 
+            background-size: cover; 
+            background-position: center center;
+            background-attachment: fixed;
+            /* SPEED INCREASED: 20s for noticeable movement */
+            animation: pan-background 2s linear infinite alternate; 
+            overflow: hidden; 
+            position: relative;
+        }
+
+        #banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.8); /* Dark overlay */
+            z-index: 1; 
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .scrollbar-hide {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .button { transition: all 0.3s ease; }
+        .arrow-button {
+            transition: all 0.2s;
+            z-index: 10;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            color: #06b6d4; /* Teal color */
+        }
+        .arrow-button:hover {
+            background-color: white;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-md shadow-md z-50">
+        <div class="container mx-auto flex justify-between items-center px-4 py-3">
+            <h1 class="text-2xl font-bold text-gray-900">
+                <!-- LOGO: v1.jpg -->
+                <a href="#" class="flex items-center space-x-2 hover:text-teal-500 transition">
+                    <img src="v1.jpg" alt="Vape Oasis Logo" class="w-10 h-10 rounded-full border border-gray-200 shadow-sm object-cover">
+                    <span>Vape Oasis - Local Vape Shop</span>
+                </a>
+            </h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-bold text-gray-600">
+                <a href="#" class="hover:text-teal-500 transition">Home</a>
+                <a href="#products" class="hover:text-teal-500 transition">Products</a>
+                <a href="#reviews" class="hover:text-teal-500 transition">Reviews</a>
+                <a href="#contact" class="hover:text-teal-500 transition">Contact</a>
+            </nav>
+            <a href="sms:8177432181" class="md:hidden text-teal-600 text-xl"><i class="fas fa-comment-dots"></i></a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="banner" class="relative flex items-center justify-center min-h-screen text-center pt-20">
+        <div class="relative z-20 p-8 max-w-4xl mx-auto">
+            <span class="inline-block py-1 px-3 rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold mb-6 border border-teal-500/50 uppercase tracking-widest">
+                 Richland Hills, TX
+            </span>
+            <h2 class="text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-lg">
+                Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-blue-500">Vape Oasis</span>
+            </h2>
+            <p class="text-xl text-gray-200 mb-10 max-w-2xl mx-auto drop-shadow-md">
+                Your local hub for Vapes, Glass, Kratom, and Events. <br> Featuring an in-store Bitcoin ATM.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#products" class="button bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105">
+                    Explore Shop
+                </a>
+                <a href="sms:8177432181" class="button bg-white text-gray-900 hover:bg-gray-100 font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105">
+                    <i class="fas fa-comment-dots mr-2 text-teal-600"></i> Text Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="py-16 bg-white border-b border-gray-100">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="p-6">
+                <i class="fas fa-calendar-star text-4xl text-teal-500 mb-4"></i>
+                <h3 class="text-lg font-bold text-gray-900">Events & Demos</h3>
+                <p class="text-gray-500 text-sm mt-2">Partnering with top brands like **NEXA** for exclusive pop-ups and product showcases. Stay tuned for the next one!</p>
+            </div>
+            <div class="p-6">
+                <i class="fab fa-bitcoin text-4xl text-orange-500 mb-4"></i>
+                <h3 class="text-lg font-bold text-gray-900">Bitcoin ATM</h3>
+                <p class="text-gray-500 text-sm mt-2">Securely buy or sell Bitcoin and other cryptocurrencies instantly inside our shop. Easy and reliable access.</p>
+            </div>
+            <div class="p-6">
+                <i class="fas fa-heart text-4xl text-red-500 mb-4"></i>
+                <h3 class="text-lg font-bold text-gray-900">Local Favorite</h3>
+                <p class="text-gray-500 text-sm mt-2">Proudly serving Richland Hills with 5-star service and a commitment to customer loyalty.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="py-24 bg-gray-900 text-white">
+        <div class="container mx-auto px-4 space-y-24">
+            
+            <!-- Vaping -->
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <h3 class="text-3xl font-bold text-teal-400 mb-4">Vaping Technology & E-Liquids</h3>
+                    <p class="text-gray-400 text-lg mb-6">Whether you're looking for advanced rebuildable atomizers (RDA/RTA), powerful box mods, or the simplicity of the latest disposable vapes, we have the gear. We stock hundreds of premium e-liquid flavors, including both freebase and salt nicotine options.</p>
+                    <p class="text-gray-400 text-lg mb-6">Our staff stays up-to-date on all new hardware releases and can help you troubleshoot your unit or find the perfect coil compatibility for your tank.</p>
+                    <a href="sms:8177432181" class="text-white border-b border-teal-500 hover:text-teal-400">Text us to check stock on specific coils or flavors</a>
+                </div>
+                <div class="lg:w-1/2">
+                    <!-- IMAGE: v4.webp -->
+                    <img src="v4.webp" alt="Nexa Vapes" class="rounded-xl shadow-2xl w-full object-cover hover:opacity-90 transition">
+                </div>
+            </div>
+
+            <!-- Glass -->
+            <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+                <div class="lg:w-1/2">
+                    <h3 class="text-3xl font-bold text-blue-400 mb-4">Premium Glass & Water Pipes</h3>
+                    <p class="text-gray-400 text-lg mb-6">Explore our curated selection of high-quality glass, including scientific designs for smooth filtration and artistic hand pipes and bubblers. We prioritize durable, heat-resistant borosilicate glass.</p>
+                    <p class="text-gray-400 text-lg mb-6">We carry all necessary accessories—cleaners, downstems, bangers, and unique ash catchers—to keep your setup performing perfectly. We support local glass blowers and frequently feature custom artisan pieces.</p>
+                    <div class="flex items-center gap-4 mt-4">
+                        <!-- IMAGE: g2.jpg (Small inset) -->
+                        <img src="g2.jpg" alt="Glass Art" class="w-20 h-20 rounded-lg border-2 border-blue-500 object-cover">
+                        <span class="text-sm text-gray-500">New glass drops weekly.</span>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <!-- IMAGE: g1.jpg -->
+                    <img src="g1.jpg" alt="Glass Pipe" class="rounded-xl shadow-2xl w-full object-cover hover:opacity-90 transition">
+                </div>
+            </div>
+
+            <!-- Alternatives -->
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <h3 class="text-3xl font-bold text-green-400 mb-4">THC, Delta & Kratom Alternatives</h3>
+                    <p class="text-gray-400 text-lg mb-6">We maintain a responsible inventory of hemp-derived products, including Delta-8, Delta-9, Delta-10, HHC, and hard-to-find options like THCP. All products are sourced from reputable manufacturers and are lab-tested for compliance, safety, and potency.</p>
+                    <p class="text-gray-400 text-lg mb-6">Our Kratom section features various strains (Red, Green, White) in capsule and powder form, carefully weighed and stored to ensure maximum freshness and effect.</p>
+                </div>
+                <div class="lg:w-1/2">
+                    <!-- IMAGE: v3.jpg -->
+                    <img src="v3.jpg" alt="Cannabis Bud" class="rounded-xl shadow-2xl w-full object-cover hover:opacity-90 transition">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Scrollable Reviews Section -->
+    <section id="reviews" class="py-20 bg-teal-600 relative">
+        <!-- Wave Divider -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-none rotate-180">
+            <svg class="relative block w-full h-12" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-gray-900"></path>
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-4 relative">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-bold text-white mb-2">Locals Love Vape Oasis</h2>
+                <p class="text-teal-100">Swipe or scroll to read our latest customer stories.</p>
+            </div>
+            
+            <!-- Scroll Buttons -->
+            <button onclick="scrollReviews('left')" class="arrow-button absolute left-0 md:left-2 top-1/2 -mt-4 transform -translate-y-1/2">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button onclick="scrollReviews('right')" class="arrow-button absolute right-0 md:right-2 top-1/2 -mt-4 transform -translate-y-1/2">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Horizontal Scroll Container -->
+            <div id="review-carousel" class="flex overflow-x-auto pb-8 gap-6 snap-x snap-mandatory scrollbar-hide">
+                
+                <!-- Review 1: Willie Jones -->
+                <div class="min-w-[320px] md:min-w-[400px] bg-white p-8 rounded-xl shadow-lg snap-center flex-shrink-0 flex flex-col">
+                    <div class="text-yellow-400 text-lg mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-700 italic mb-6 text-lg">"Mr. Y knows his products inside and out. Great flavors and some items I didn't even know that would be fun with company. Check him out."</p>
+                    <div class="flex items-center mt-auto border-t border-gray-100 pt-4">
+                        <p class="text-gray-900 font-bold">- Willie Jones</p>
+                    </div>
+                </div>
+
+                <!-- Review 2: Deanna Hale -->
+                <div class="min-w-[320px] md:min-w-[400px] bg-white p-8 rounded-xl shadow-lg snap-center flex-shrink-0 flex flex-col">
+                    <div class="text-yellow-400 text-lg mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-700 italic mb-6 text-lg">"Yesh was very welcoming and amazing on this HALLOWEEN NIGHT !!!! Customer Service 100000000000/10"</p>
+                    <div class="flex items-center mt-auto border-t border-gray-100 pt-4">
+                        <p class="text-gray-900 font-bold">- Deanna Hale</p>
+                    </div>
+                </div>
+
+                <!-- Review 3: C W -->
+                <div class="min-w-[320px] md:min-w-[400px] bg-white p-8 rounded-xl shadow-lg snap-center flex-shrink-0 flex flex-col">
+                    <div class="text-yellow-400 text-lg mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-700 italic mb-6 text-lg">"Outstanding store! They actually carry the hard-to-find THCP. Yesh helped me... he will stay late if I contact him. Outstanding customer service!"</p>
+                    <div class="flex items-center mt-auto border-t border-gray-100 pt-4">
+                        <p class="text-gray-900 font-bold">- C W</p>
+                    </div>
+                </div>
+
+                <!-- Review 4: Steven Mercer -->
+                <div class="min-w-[320px] md:min-w-[400px] bg-white p-8 rounded-xl shadow-lg snap-center flex-shrink-0 flex flex-col">
+                    <div class="text-yellow-400 text-lg mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-700 italic mb-6 text-lg">"I stopped in to see if they had coils... they were knowledgeable and ordered what I needed. There are stores all over but few go the extra mile to get a customer. My new store. "</p>
+                    <div class="flex items-center mt-auto border-t border-gray-100 pt-4">
+                        <p class="text-gray-900 font-bold">- Steven Mercer</p>
+                    </div>
+                </div>
+                
+                <!-- Review 5: Shaley Stults -->
+                <div class="min-w-[320px] md:min-w-[400px] bg-white p-8 rounded-xl shadow-lg snap-center flex-shrink-0 flex flex-col">
+                    <div class="text-yellow-400 text-lg mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="text-gray-700 italic mb-6 text-lg">"We were greeted as soon as we walked in! The store is very clean and well organized! The man working today (Sunday) was super friendly and knew the answer to all of our questions! Very happy I found this place! We will definitely be back!"</p>
+                    <div class="flex items-center mt-auto border-t border-gray-100 pt-4">
+                        <p class="text-gray-900 font-bold">- Shaley Stults</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-8 text-center">
+                <a href="https://share.google/m4crCjEqjHnXf5iBz" target="_blank" class="inline-block bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 px-8 rounded-full shadow-md transition">
+                    <i class="fab fa-google mr-2"></i> See All 5-Star Reviews
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                
+                <!-- Info -->
+                <div>
+                    <h4 class="text-white text-xl font-bold mb-6 flex items-center gap-2">
+                        <img src="v1.jpg" alt="Logo" class="w-8 h-8 rounded-full object-cover"> Vape Oasis
+                    </h4>
+                    <p class="flex items-start gap-3 mb-3">
+                        <i class="fas fa-map-marker-alt mt-1 text-teal-500"></i>
+                        <span>7530 Glenview Dr, Suite #B,<br>Richland Hills, TX 76180</span>
+                    </p>
+                    <p class="flex items-center gap-3">
+                        <i class="fas fa-phone-alt text-teal-500"></i>
+                        <a href="tel:8177432181" class="hover:text-white">(817) 743-2181</a>
+                    </p>
+                    <div class="mt-4">
+                        <a href="sms:8177432181" class="text-teal-400 font-semibold hover:underline"><i class="fas fa-comment-dots mr-1"></i> Text Us Directly</a>
+                    </div>
+                </div>
+
+                <!-- Hours -->
+                <div>
+                    <h4 class="text-white text-xl font-bold mb-6">Open Hours</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between border-b border-gray-800 pb-2"><span>Mon - Wed</span> <span>9:00 AM - 10:00 PM</span></li>
+                        <li class="flex justify-between pt-2"><span>Thursday - sat</span> <span>8:00 AM - 11:00 PM</span></li>
+                        <li class="flex justify-between pt-2"><span>Sunday</span> <span>11:00 AM - 9:00 PM</span></li>
+                    </ul>
+                    <p class="text-teal-500 text-sm mt-4 font-bold italic">New Location Coming Soon!</p>
+                </div>
+
+                <!-- Social -->
+                <div class="text-center md:text-right">
+                    <h4 class="text-white text-xl font-bold mb-6">Follow Us</h4>
+                    <div class="flex justify-center md:justify-end space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-teal-500 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/vape_oasis_1/" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-500 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-600">
+                &copy; 2025 Vape Oasis. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Review Scrolling -->
+    <script>
+        function scrollReviews(direction) {
+            const carousel = document.getElementById('review-carousel');
+            // Determine the width of one review card + gap (approx 320px + 24px gap = 344px)
+            // Using a full screen width push for better mobile scrolling
+            const scrollDistance = carousel.clientWidth / 2; 
+
+            if (direction === 'left') {
+                carousel.scrollBy({ left: -scrollDistance, behavior: 'smooth' });
+            } else {
+                carousel.scrollBy({ left: scrollDistance, behavior: 'smooth' });
+            }
+        }
+    </script>
+
+</body>
+</html>
